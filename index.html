@@ -1,17 +1,166 @@
 <!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Taskrecovery
-    </title>
-</head>
-<body>
-   
-    <h1>
-        <center>
-            remove recover restore
-        </center>
-    </h1>
-</body>
-</html>
+<html lang="en"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Voila_Bin — Tasks with a safety net</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%23ff5a1f'/%3E%3Cpath d='M8 9l8 15 8-15' fill='none' stroke='%23fff' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='24' cy='8' r='2.2' fill='%23fff'/%3E%3C/svg%3E">
+<style>
+:root{--a:#ff5a1f;--bg:#faf8f4;--c:#fff;--ink:#16161a;--m:#6b6b76;--l:#e8e4dc}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font:16px/1.6 system-ui,sans-serif;background:var(--bg);color:var(--ink);padding-bottom:70px}
+svg.lg{width:34px;height:34px;vertical-align:middle}
+#sp{position:fixed;inset:0;z-index:99;background:var(--bg);display:grid;place-content:center;justify-items:center;gap:14px;transition:opacity .6s,transform .6s}
+#sp.out{opacity:0;transform:scale(1.15);pointer-events:none}
+#sp svg{width:110px;height:110px}#sp b{font:700 14px monospace;color:var(--m)}
+#sp .bar{width:160px;height:4px;background:var(--l);border-radius:9px;overflow:hidden}#sp .bar i{display:block;height:100%;width:0;background:var(--a)}
+nav.top{position:sticky;top:0;z-index:9;display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 5vw;background:#faf8f4e6;backdrop-filter:blur(8px);border-bottom:1px solid var(--l)}
+.logo{font-weight:800;font-size:20px;display:flex;align-items:center;gap:8px;text-decoration:none;color:var(--ink)}.logo span{color:var(--a)}
+nav.top div{display:flex;gap:4px;flex-wrap:wrap;align-items:center}
+nav.top a.l{color:var(--m);text-decoration:none;padding:6px 14px;border-radius:99px;transition:.25s}
+nav.top a.l:hover,nav.top a.on{color:#fff;background:var(--ink)}
+.pg{max-width:900px;margin:0 auto;padding:56px 5vw;animation:pg .5s ease}
+.pg[hidden]{display:none}
+@keyframes pg{from{opacity:0;transform:translateY(24px)}}
+h1{font-size:clamp(34px,7vw,64px);line-height:1.1;letter-spacing:-2px;margin-bottom:16px}
+h1 em,h2 em{color:var(--a);font-style:normal}
+h2{font-size:28px;margin:40px 0 16px}
+p{color:var(--m)}
+.ctr{text-align:center;min-height:62vh;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.row{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:24px}
+.rv{opacity:0;transform:translateY(30px);transition:.7s}.rv.in{opacity:1;transform:none}
+.btn{display:inline-block;padding:12px 26px;border:2px solid var(--ink);border-radius:99px;background:var(--ink);color:#fff;font:600 16px inherit;text-decoration:none;cursor:pointer;transition:.25s}
+.btn.o{background:none;color:var(--ink)}.btn.a{background:var(--a);border-color:var(--a)}
+.btn:hover{transform:translateY(-3px) scale(1.05);box-shadow:0 8px 18px #0002}
+.tick{overflow:hidden;white-space:nowrap;border-block:1px solid var(--l);padding:12px 0;margin:20px 0 36px;color:var(--a)}
+.tick span{display:inline-block;animation:t 20s linear infinite}
+@keyframes t{to{transform:translateX(-50%)}}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px}
+.card{background:var(--c);padding:20px;border-radius:16px;border:1px solid var(--l);transition:.3s}
+.card:hover{transform:translateY(-6px);border-color:var(--a);box-shadow:0 12px 24px #0001}
+.card b{font-size:34px;color:var(--a);display:block}
+form.c{display:grid;gap:12px;margin-top:20px}
+input,textarea{padding:12px;border-radius:10px;border:1px solid #d6d1c6;background:var(--c);color:var(--ink);font:inherit;width:100%;transition:.25s}
+input:focus,textarea:focus{outline:0;border-color:var(--a);box-shadow:0 0 0 3px #ff5a1f33}
+#tf{display:flex;gap:8px;margin:20px 0}
+ul{list-style:none}
+li{display:flex;align-items:center;gap:8px;background:var(--c);border:1px solid var(--l);padding:10px 14px;margin-bottom:8px;border-radius:12px;animation:in .35s ease;transition:.3s}
+li.out{opacity:0;transform:translateX(60px) scale(.9)}
+@keyframes in{from{opacity:0;transform:translateX(-30px)}}
+li span{flex:1;word-break:break-word}
+li button{background:none;border:0;font-size:18px;cursor:pointer;transition:.2s}
+li button:hover{transform:scale(1.4) rotate(10deg)}
+li input{padding:6px}
+.empty{text-align:center;padding:24px}
+.tabs{position:fixed;bottom:0;left:0;right:0;display:none;background:#fff;border-top:1px solid var(--l)}
+#task:not([hidden])~.tabs{display:flex}
+.tabs button{flex:1;padding:16px;border:0;background:none;color:var(--m);font:inherit;cursor:pointer;border-top:3px solid transparent;transition:.25s}
+.tabs button.on{color:var(--a);border-color:var(--a)}
+#cnt{display:inline-block;min-width:22px;background:var(--a);color:#fff;border-radius:99px;font-size:13px}
+#cnt.pop{animation:pop .4s}
+@keyframes pop{50%{transform:scale(1.6)}}
+dialog{margin:auto;border:0;border-radius:20px;padding:28px;width:min(380px,92vw);box-shadow:0 20px 60px #0004}
+dialog[open]{animation:pg .35s}dialog::backdrop{background:#0006;backdrop-filter:blur(3px)}
+dialog form{display:grid;gap:12px}
+</style></head><body>
+<svg width="0" height="0" style="position:absolute"><symbol id="lg" viewBox="0 0 32 32"><rect width="32" height="32" rx="9" fill="#ff5a1f"/><path id="vp" d="M8 9l8 15 8-15" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="24" cy="8" r="2.2" fill="#fff"/></symbol></svg>
+
+<div id="sp"><svg viewBox="0 0 32 32"><rect width="32" height="32" rx="9" fill="#ff5a1f"/><path id="sv" d="M8 9l8 15 8-15" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/><circle id="sd" cx="24" cy="8" r="0" fill="#fff"/></svg>
+<h1 style="font-size:30px;margin:0;letter-spacing:-1px">Voila<em>_Bin</em></h1><div class="bar"><i id="pb"></i></div><b id="pc">0%</b></div>
+
+<nav class="top"><a class="logo" href="#home"><svg class="lg"><use href="#lg"/></svg>Voila<span>_Bin</span></a>
+<div><a class="l" href="#home">Home</a><a class="l" href="#about">About</a><a class="l" href="#task">Task</a><a class="l" href="#contact">Contact</a>
+<button class="btn a" id="lb" style="padding:6px 18px">Login</button></div></nav>
+
+<section class="pg" id="home">
+<div class="ctr">
+<p class="rv">Task manager · Hyderabad, India · No database</p>
+<h1 class="rv" id="hi">Your tasks, <em>never lost</em> for good.</h1>
+<p class="rv" style="max-width:520px">Add, edit and delete. Deleted tasks wait in the trash until you restore or remove them.</p>
+<div class="row rv"><button class="btn o" id="lb2">Login</button><a class="btn a" href="#task">Go to Tasks →</a></div>
+</div>
+<div class="tick"><span>Add ✦ Edit ✦ Delete ✦ Restore ✦ Remove ✦ No database ✦ Single file ✦ Add ✦ Edit ✦ Delete ✦ Restore ✦ Remove ✦ No database ✦ Single file ✦</span></div>
+<div class="grid">
+<div class="card rv"><b data-n="0" id="s1">0</b>Active tasks</div>
+<div class="card rv"><b data-n="0" id="s2">0</b>In trash</div>
+<div class="card rv"><b data-n="1">0</b>HTML file</div></div>
+</section>
+
+<section class="pg" id="about" hidden>
+<h1 class="rv">Three phases. <em>No surprises.</em></h1>
+<div class="grid">
+<div class="card rv"><b>01</b>Add<p>Capture a task in a second.</p></div>
+<div class="card rv"><b>02</b>Delete<p>Move it to the trash safely.</p></div>
+<div class="card rv"><b>03</b>Restore<p>Bring it back or remove it forever.</p></div></div>
+<h2 class="rv">Built <em>lean</em></h2>
+<p class="rv">Vanilla HTML, CSS and a little JavaScript. No frameworks, no database. Data stays in your browser.</p>
+</section>
+
+<section class="pg" id="task" hidden>
+<h1>My <em id="ttl">Tasks</em></h1>
+<form id="tf"><input id="ti" placeholder="Add a task…" maxlength="200" required autocomplete="off"><button class="btn a">Add</button></form>
+<ul id="tl"></ul><ul id="bl" hidden></ul>
+</section>
+
+<section class="pg" id="contact" hidden>
+<h1 class="rv">Build something <em>worth shipping.</em></h1>
+<p class="rv">founder@voilacode.com · Hitech City, Hyderabad — 500081</p>
+<form class="c rv" action="mailto:founder@voilacode.com" method="post" enctype="text/plain">
+<input name="name" placeholder="Name" required><input name="email" type="email" placeholder="Email" required>
+<textarea name="msg" rows="4" placeholder="Message" required></textarea><button class="btn a">Send</button></form>
+</section>
+
+<div class="tabs"><button id="b1" class="on">📝 Tasks</button><button id="b2">🗑️ Trash <span id="cnt">0</span></button></div>
+
+<dialog id="dg"><form id="lf" method="dialog">
+<svg class="lg"><use href="#lg"/></svg><h2 style="margin:0">Welcome back</h2>
+<input id="un" placeholder="Your name" required maxlength="30"><input type="password" placeholder="Password" required>
+<button class="btn a">Login</button><button class="btn o" type="button" id="cx">Cancel</button></form></dialog>
+
+<script>
+const $=i=>document.getElementById(i),Q=s=>document.querySelectorAll(s);
+let d=JSON.parse(localStorage.voila||'{"t":[],"b":[]}'),n=Date.now(),ed,user=localStorage.user||"";
+const run=(ms,f,done)=>{const t0=performance.now();(function s(t){const k=Math.min((t-t0)/ms,1);f(1-Math.pow(1-k,3));k<1?requestAnimationFrame(s):done&&done()})(t0)};
+
+const v=$("sv"),L=v.getTotalLength();v.style.strokeDasharray=L;v.style.strokeDashoffset=L;
+run(1800,k=>{v.style.strokeDashoffset=L*(1-k);$("sd").setAttribute("r",2.2*Math.max(0,(k-.7)/.3));
+  $("pb").style.width=$("pc").textContent=Math.round(k*100)+"%";$("pb").style.width=k*100+"%"},
+  ()=>setTimeout(()=>{$("sp").classList.add("out");setTimeout(()=>$("sp").remove(),700)},250));
+
+const save=()=>{localStorage.voila=JSON.stringify(d);draw()};
+const btn=(a,e)=>`<button data-a="${a}">${e}</button>`;
+function draw(){
+  for(const[el,a,m]of[[$("tl"),d.t,"No tasks yet."],[$("bl"),d.b,"Trash is empty."]])
+    el.replaceChildren(...(a.length?a.map(x=>{
+      const li=document.createElement("li");li.dataset.id=x.id;
+      if(ed==x.id&&a==d.t){li.innerHTML="<input>"+btn("save","💾")+btn("cancel","✖️");li.firstChild.value=x.text}
+      else{li.innerHTML="<span></span>"+(a==d.t?btn("edit","✏️")+btn("del","🗑️"):btn("restore","♻️")+btn("remove","❌"));li.firstChild.textContent=x.text}
+      return li}):[Object.assign(document.createElement("p"),{className:"empty",textContent:m})]));
+  const c=$("cnt");c.textContent=d.b.length;c.classList.remove("pop");void c.offsetWidth;c.classList.add("pop");
+  $("s1").dataset.n=d.t.length;$("s2").dataset.n=d.b.length;
+  const on=!!user;$("lb").textContent=on?"Logout ("+user+")":"Login";$("lb2").hidden=on;
+}
+const show=t=>{$("tl").hidden=t;$("bl").hidden=!t;$("b1").className=t?"":"on";$("b2").className=t?"on":"";$("ttl").textContent=t?"Trash":"Tasks";$("tf").hidden=t};
+function route(){
+  const p=location.hash.slice(1)||"home";
+  Q(".pg").forEach(s=>s.hidden=s.id!=p);
+  Q("nav.top a.l").forEach(a=>a.classList.toggle("on",a.hash=="#"+p));
+  scrollTo(0,0);Q(".rv:not(.in)").forEach(e=>io.observe(e));
+}
+const count=e=>{const to=+e.dataset.n;run(900,k=>e.textContent=Math.round(to*k))};
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target);const b=e.target.querySelector("[data-n]");b&&count(b)}}));
+
+const login=()=>user?(user="",localStorage.removeItem("user"),draw()):$("dg").showModal();
+$("lb").onclick=$("lb2").onclick=login;$("cx").onclick=()=>$("dg").close();
+$("lf").onsubmit=()=>{user=localStorage.user=$("un").value.trim();draw()};
+$("tf").onsubmit=e=>{e.preventDefault();const t=$("ti").value.trim();if(t){d.t.push({id:n++,text:t});$("ti").value="";save()}};
+$("b1").onclick=()=>show(0);$("b2").onclick=()=>show(1);
+$("tl").onclick=$("bl").onclick=e=>{
+  const a=e.target.dataset.a,li=e.target.closest("li");if(!a)return;
+  const id=+li.dataset.id,mv=(f,t)=>t.push(f.splice(f.findIndex(x=>x.id==id),1)[0]);
+  if(a=="edit"){ed=id;return draw()}
+  if(a=="cancel"){ed=0;return draw()}
+  if(a=="save"){const t=li.firstChild.value.trim();t&&(d.t.find(x=>x.id==id).text=t);ed=0;return save()}
+  li.classList.add("out");
+  setTimeout(()=>{a=="del"?mv(d.t,d.b):a=="restore"?mv(d.b,d.t):d.b=d.b.filter(x=>x.id!=id);save()},300);
+};
+addEventListener("hashchange",route);draw();route();
+</script></body></html>
